@@ -7,3 +7,5 @@
 1.4 | Realizar testes de leitura/escrita de tags NFC com o ESP32
 
 1.5 | Integrar a comunicação NFC com outras funcionalidades do ESP32
+
+Aluno: Miguel
