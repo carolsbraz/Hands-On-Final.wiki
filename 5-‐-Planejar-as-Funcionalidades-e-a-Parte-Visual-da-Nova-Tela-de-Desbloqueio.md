@@ -18,4 +18,7 @@ Seta o trigger para 1 avisando que deve iniciar a leitura, então espera por 30 
 `bool setTrigg(int trigg)`
 
 Esse é o trigger para inciar leitura, o executar esse método, o trigger é disparado no arquivo /trigg para avisar o driver se que está se esperando a leitura do cartão. Valor retornado/setado:
-      1:      inicia a leitura
+
+* 1:      inicia a leitura
+
+Responsável: Caroline Soares Braz
