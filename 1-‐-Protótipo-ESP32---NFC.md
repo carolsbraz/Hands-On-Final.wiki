@@ -4,7 +4,9 @@
 
 ## 1.1 | Escolher a placa ESP32 com suporte a NFC
 
-Para este projeto, escolhi a placa **ESP32** fabricada pela **Silicon Labs**. Além disso, utilizei o módulo **PN532** como leitor de NFC, que possui excelente suporte e integrações com microcontroladores como o ESP32. O **PN532** é um dos módulos mais populares para a leitura e escrita de tags NFC, oferecendo boa documentação e bibliotecas.
+Para este projeto, escolhi a placa **ESP32** fabricada pela **Silicon Labs**. Além disso, utilizei o módulo **PN532** como leitor de NFC, que possui excelente suporte e integrações com microcontroladores como o ESP32. O **PN532** é um dos módulos mais populares para a leitura e escrita de tags NFC, oferecendo boa documentação e bi
+![DALL·E 2024-09-18 16 48 26 - A simple electrical wiring diagram showing the ESP32 connected to a PN532 NFC module  The connections should include_ ESP32 pin 21 to the SDA pin of t](https://github.com/user-attachments/assets/09e50519-966e-465a-901a-1c415ffa8cf7)
+bliotecas.
 
 ### Referências:
 - [ESP32 com PN532 no Arduino IDE](https://www.electronicwings.com/nodemcu/esp32-with-nfc-pn532)
@@ -24,6 +26,7 @@ Antes de iniciar o desenvolvimento, foi necessário configurar o ambiente de des
 4. Ir em **Ferramentas > Placas > Gerenciador de Placas**, procurar por **ESP32** e instalar o pacote oficial da Espressif.
 5. Selecionar a placa **ESP32** em **Ferramentas > Placas**.
 6. Certificar-se de que as configurações de porta e velocidade de upload estão corretas (normalmente 115200 baud).
+7. Garantir a instalação das bibliotecas encontradas na pasta libraries deste repositório.
 
 ### Referências:
 - [Guia de instalação ESP32 no Arduino IDE](https://randomnerdtutorials.com/installing-the-esp32-board-in-arduino-ide-windows-instructions/)
@@ -70,7 +73,8 @@ Com a leitura e escrita de tags NFC funcionando corretamente, o próximo passo f
 
 1. Uso de NFC para autenticação: o ESP32 pode ler uma tag NFC e acionar um relé ou enviar dados via Wi-Fi, dependendo do UID da tag.
 2. Conexão com servidor: após ler uma tag NFC, o ESP32 pode enviar os dados para um servidor web para processamento ou armazenamento.
-3. Controle de dispositivos: a leitura de uma tag NFC pode ser usada para acionar dispositivos conectados ao ESP32, como LEDs ou motores.
+3. Controle de dispositivos: a leitura de uma tag NFC pode ser usada para acionar dispositivos conectados ao ESP32.
+4. Envio de comandos ao serial : O leitor com o codigo irá enviar sempre ao serial uma linha contendo "RES GET_NFC" e o seu código hexadecimal com o conteúdo contido no bloco 4 de bytes, exemplo se estiver escrito "1234" teremos o seguinte resultado  RES_GET_NFC 31323334000000000000000000000000
 
 ### Referências:
 - [Integração NFC com ESP32](https://randomnerdtutorials.com/esp32-nfc-pn532-arduino/)
