@@ -1,9 +1,4 @@
-2.1 | Especificar os requisitos do driver para o protótipo
+O driver deve se comunicar com o ESP32 via uma interface serial.
+Quando requisitado pela camada de biblioteca, o driver envia o comando "GET_PASS" ao ESP32 para solicitar a chave NFC que foi lida.
 
-2.2 | Desenvolver o código do driver para o ESP32 no ambiente AOSP
-
-2.3 | Realizar testes unitários do driver em ambiente simulado
-
-2.4 | Depurar e ajustar o driver baseado nos testes
-
-2.5 | Documentar o processo de desenvolvimento e uso do driver
+A resposta do firmware será tratada pelo driver e armazenada em um arquivo no sistema (sysfile) chamado ```pass``` para ser acessada pela biblioteca.
