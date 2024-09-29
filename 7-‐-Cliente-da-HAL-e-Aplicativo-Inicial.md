@@ -1,7 +1,7 @@
-7.1 | Desenvolver o cliente para a HAL customizada
+O cliente da HAL nfcunlock_service_client, foi criado acessando o único método exportado pela HAL, getPass(). Seu funcionamento foi validado Com TAGs contendo diferentes valores na memória.
 
-7.2 | Integrar o cliente com um aplicativo inicial no AOSP
+Foi notado também, que da forma como foi feita a integração entre FW, driver e biblioteca, se não aproximarmos uma TAG após executar o cliente, este irá ficar travado esperando a resposta. Esse comportamento pode impactar no funcionamento do App para as tarefas posteriores.
 
-7.3 | Testar o cliente e o aplicativo em ambiente emulado
+Não foi criado um App de teste apenas para o cliente da HAL, sendo escolhido criar um já integrando o Manager.
 
-7.4 | Depurar e ajustar o cliente baseado nos testes
+Aluno: Vinicius
