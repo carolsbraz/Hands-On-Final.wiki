@@ -4,9 +4,18 @@
 
 ## 1.1 | Escolher a placa ESP32 com suporte a NFC
 
-Para este projeto, escolhi a placa **ESP32** fabricada pela **Silicon Labs**. Além disso, utilizei o módulo **PN532** como leitor de NFC, que possui excelente suporte e integrações com microcontroladores como o ESP32. O **PN532** é um dos módulos mais populares para a leitura e escrita de tags NFC, oferecendo boa documentação e bi
-![DALL·E 2024-09-18 16 48 26 - A simple electrical wiring diagram showing the ESP32 connected to a PN532 NFC module  The connections should include_ ESP32 pin 21 to the SDA pin of t](https://github.com/user-attachments/assets/09e50519-966e-465a-901a-1c415ffa8cf7)
-bliotecas.
+Para este projeto, escolhi a placa **ESP32** fabricada pela **Silicon Labs**. Além disso, utilizei o módulo **PN532** como leitor de NFC, que possui excelente suporte e integrações com microcontroladores como o ESP32. O **PN532** é um dos módulos mais populares para a leitura e escrita de tags NFC, oferecendo boa documentação e bibliotecas.
+
+![image](https://github.com/user-attachments/assets/131ffddc-98d3-4b2e-8ee9-9f8fc7d80dd5)
+
+
+O I2C (Inter-Integrated Circuit) é um protocolo de comunicação serial utilizado para conectar dispositivos de baixa velocidade, como sensores e periféricos, a microcontroladores e sistemas embarcados.Abaixo estão alguns dos motivos de ter sido escolhido esse protocolo.
+
+1. Simplicidade de Conexão: O I²C usa apenas duas linhas de comunicação (SDA e SCL), o que facilita a conexão do PN532 a um microcontrolador, ocupando menos pinos em comparação a outros protocolos, como SPI.
+
+2. Compatibilidade com Múltiplos Dispositivos: O I²C permite conectar vários dispositivos em um único barramento. Isso é útil se você estiver trabalhando com diversos sensores ou módulos, reduzindo a complexidade do circuito.
+
+3. Controle de Endereço: Como o I²C utiliza endereçamento de dispositivos, é possível controlar vários dispositivos no mesmo barramento sem conflitos.
 
 ### Referências:
 - [ESP32 com PN532 no Arduino IDE](https://www.electronicwings.com/nodemcu/esp32-with-nfc-pn532)
@@ -74,7 +83,45 @@ Com a leitura e escrita de tags NFC funcionando corretamente, o próximo passo f
 1. Uso de NFC para autenticação: o ESP32 pode ler uma tag NFC e acionar um relé ou enviar dados via Wi-Fi, dependendo do UID da tag.
 2. Conexão com servidor: após ler uma tag NFC, o ESP32 pode enviar os dados para um servidor web para processamento ou armazenamento.
 3. Controle de dispositivos: a leitura de uma tag NFC pode ser usada para acionar dispositivos conectados ao ESP32.
-4. Envio de comandos ao serial : O leitor com o codigo irá enviar sempre ao serial uma linha contendo "RES GET_NFC" e o seu código hexadecimal com o conteúdo contido no bloco 4 de bytes, exemplo se estiver escrito "1234" teremos o seguinte resultado  RES_GET_NFC 31323334000000000000000000000000
+4. Envio de comandos ao serial : Primeiramente será enviado ao "GET_PASS" recebido pela camada anterior e leitor com o codigo irá enviar sempre ao serial uma linha contendo "PASS" e o seu código  com o conteúdo contido no bloco 4 de bytes, exemplo se estiver escrito "1234" teremos o seguinte resultado  "PASS 1234".
+
+
+---
+
+## 1.6 | Erros e acertos:
+
+Após encontrar alguns erros de leitura, uma pesquisa foi feita para analisar mais estruturalmente o leitor nfc e com isso o chegamos ao seguinte tutorial.
+
+### Passo a passo para trocar o PN532 para o modo I²C:
+Identificar os pinos de seleção (SEL0 e SEL1):
+
+![image](https://github.com/user-attachments/assets/c1e6d7b8-b516-42e1-8fe4-2b5ca097c537)
+
+
+O PN532 utiliza dois pinos de seleção, chamados SEL0 e SEL1, que controlam o modo de operação.
+Para selecionar o modo I²C, esses pinos devem estar configurados corretamente.
+Configuração dos pinos de seleção:
+
+### No modo I²C, os pinos SEL0 e SEL1 devem estar ajustados da seguinte forma:
+SEL0: Conectado ao GND (nível baixo).
+SEL1: Conectado ao VCC (nível alto).
+
+![image](https://github.com/user-attachments/assets/c9029fd7-85a1-49f9-8941-d9f8658315c2)
+
+
+Isso configura o módulo PN532 para operar em modo I²C.
+Conexão dos pinos de comunicação I²C:
+
+### O modo I²C utiliza dois pinos para comunicação:
+SDA (Data): Conecta ao pino de dados I²C do microcontrolador.
+SCL (Clock): Conecta ao pino de clock I²C do microcontrolador.
+Além disso, conecte VCC e GND para alimentar o módulo.
+
+
+### Endereço I²C do PN532:
+O PN532 no modo I²C geralmente utiliza o endereço padrão 0x24 ou 0x48, dependendo da versão do chip. Verifique a documentação do módulo para confirmar o endereço correto, ou utilize um scanner I²C para identificá-lo no barramento.
+
+
 
 ### Referências:
 - [Integração NFC com ESP32](https://randomnerdtutorials.com/esp32-nfc-pn532-arduino/)
