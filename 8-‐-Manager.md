@@ -1,7 +1,7 @@
-8.1 | Implementar o Manager para gerenciar a comunicação entre o sistema e a HAL
+O NfcUnlockManager serve como interface entre os aplicativos e o sistema de desbloqueio via NFC. Sua função é fornecer uma API para que aplicativos possam interagir com o serviço NfcUnlock do dispositivo.
 
-8.2 | Testar o Manager com o emulador para verificar a integridade do sistema
+**Comunicação via IPC:** Assim como outros managers no Android, o **NfcUnlockManager** utiliza IPC para se comunicar com o daemon do HAL, que é implementado em C++. Isso é feito através do **ServiceManager**, onde o binder (`INfcunlock`) é obtido e convertido em uma interface com o serviço.
 
-8.3 | Depurar problemas encontrados durante os testes
+**Método `getPass()`**: Esse método é utilizado para obter o código NFC do sistema. Ao ser chamado, ele faz uma requisição ao serviço **nfcunlock** via IPC e retorna a resposta do daemon.
 
-8.4 | Documentar a implementação do Manager
+Assim, o **NfcUnlockManager** abstrai toda a complexidade da comunicação com o hardware NFC, fornecendo uma API para desenvolvimento.
