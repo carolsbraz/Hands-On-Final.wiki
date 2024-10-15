@@ -1,0 +1,1 @@
+Foi criado um app totalmente em android application, no android studio, para demonstrar como ficara o projeto final
